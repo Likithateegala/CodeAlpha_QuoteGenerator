@@ -1,0 +1,27 @@
+{
+  "name": "quotesphere",
+  "version": "1.0.0",
+  "description": "Inspirational Qoutes",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "author": "Likitha",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^43.4.1",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.likitha.quotesphere",
+    "productName": "QuoteSphere",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  }
+}

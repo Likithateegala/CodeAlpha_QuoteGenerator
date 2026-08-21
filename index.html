@@ -1,0 +1,1570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuoteSphere</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f5f7fb;
+    --card: rgba(255,255,255,0.92);
+    --text: #172033;
+    --muted: #6b7280;
+    --primary: #6c5ce7;
+    --secondary: #a855f7;
+    --border: #e5e7eb;
+    --shadow: 0 20px 50px rgba(31,41,55,0.12);
+}
+
+body.dark {
+    --bg: #0b1020;
+    --card: rgba(20,27,48,0.95);
+    --text: #f8fafc;
+    --muted: #aab3c5;
+    --border: #26304a;
+    --shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(108,92,231,.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(168,85,247,.15), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: .3s;
+}
+
+header {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg,var(--primary),var(--secondary));
+    box-shadow: 0 8px 20px rgba(108,92,231,.3);
+}
+
+.gradient {
+    background: linear-gradient(135deg,#6c5ce7,#a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.header-actions button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+main {
+    width: min(1100px,92%);
+    margin: auto;
+    padding: 45px 0;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(34px,5vw,58px);
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-box,
+select {
+    width: 100%;
+    height: 52px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--card);
+    color: var(--text);
+    padding: 0 16px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box:focus,
+select:focus {
+    border-color: var(--primary);
+}
+
+.quote-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 55px 55px 40px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+}
+
+.quote-mark {
+    position: absolute;
+    top: 12px;
+    left: 30px;
+    font-size: 110px;
+    line-height: 1;
+    color: rgba(108,92,231,.13);
+    font-family: Georgia,serif;
+}
+
+.quote-text {
+    position: relative;
+    z-index: 1;
+    font-family: Georgia,serif;
+    font-size: clamp(24px,3vw,38px);
+    line-height: 1.45;
+    text-align: center;
+    margin: 20px auto;
+    max-width: 850px;
+}
+
+.author {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.author-name {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.author-category {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+}
+
+.btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    padding: 12px 18px;
+    border-radius: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.primary {
+    background: linear-gradient(135deg,var(--primary),var(--secondary));
+    color: white;
+    border: none;
+    padding: 13px 24px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.favorites-section {
+    margin-top: 40px;
+}
+
+.section-title {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.favorites {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
+}
+
+.favorite-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.favorite-card p {
+    font-family: Georgia,serif;
+    line-height: 1.5;
+}
+
+.favorite-card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,100px);
+    background: #111827;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    opacity: 0;
+    transition: .3s;
+    z-index: 100;
+}
+
+.toast.show {
+    transform: translate(-50%,0);
+    opacity: 1;
+}
+
+@media(max-width:700px) {
+
+    header {
+        padding: 0 4%;
+    }
+
+    main {
+        width: 94%;
+        padding: 30px 0;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-card {
+        padding: 45px 20px 30px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .favorites {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">❝</div>
+
+        <span>
+            Quote<span class="gradient">Sphere</span>
+        </span>
+    </div>
+
+    <div class="header-actions">
+        <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+    </div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <h1>
+        Words That
+        <span class="gradient">Inspire.</span>
+    </h1>
+
+    <p>
+        Discover timeless wisdom from remarkable minds.
+    </p>
+
+</section>
+
+<div class="controls">
+
+    <input
+        type="search"
+        id="search"
+        class="search-box"
+        placeholder="🔎 Search quotes or authors..."
+        autocomplete="off"
+    >
+
+    <select id="category">
+
+        <option value="all">All Categories</option>
+        <option value="Motivation">Motivation</option>
+        <option value="Life">Life</option>
+        <option value="Success">Success</option>
+        <option value="Wisdom">Wisdom</option>
+        <option value="Happiness">Happiness</option>
+        <option value="Courage">Courage</option>
+        <option value="Love">Love</option>
+        <option value="Leadership">Leadership</option>
+
+    </select>
+
+</div>
+
+<section class="quote-card">
+
+    <div class="quote-mark">“</div>
+
+    <div
+        class="quote-text"
+        id="quoteText">
+    </div>
+
+    <div class="author">
+
+        <div
+            class="author-name"
+            id="authorName">
+        </div>
+
+        <div
+            class="author-category"
+            id="authorCategory">
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <button class="btn primary" id="newQuoteBtn">
+            ✨ New Quote
+        </button>
+
+        <button class="btn" id="copyBtn">
+            📋 Copy
+        </button>
+
+        <button class="btn" id="favoriteBtn">
+            ❤️ Favorite
+        </button>
+
+        <button class="btn" id="shareBtn">
+            📤 Share
+        </button>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <strong id="totalQuotes">0</strong>
+        <span>Quotes Available</span>
+    </div>
+
+    <div class="stat">
+        <strong id="shownCount">1</strong>
+        <span>Quotes Viewed</span>
+    </div>
+
+    <div class="stat">
+        <strong id="favoriteCount">0</strong>
+        <span>Favorites</span>
+    </div>
+
+</section>
+
+<section class="favorites-section">
+
+    <div class="section-title">
+        ❤️ Your Favorites
+    </div>
+
+    <div
+        class="favorites"
+        id="favorites">
+    </div>
+
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =========================
+   QUOTES
+========================= */
+
+const quotes = [
+
+{
+text:"The future belongs to those who believe in the beauty of their dreams.",
+author:"Eleanor Roosevelt",
+category:"Motivation"
+},
+{
+text:"It always seems impossible until it's done.",
+author:"Nelson Mandela",
+category:"Motivation"
+},
+{
+text:"The only way to do great work is to love what you do.",
+author:"Steve Jobs",
+category:"Success"
+},
+{
+text:"Success is not final, failure is not fatal: it is the courage to continue that counts.",
+author:"Winston Churchill",
+category:"Success"
+},
+{
+text:"Do what you can, with what you have, where you are.",
+author:"Theodore Roosevelt",
+category:"Life"
+},
+{
+text:"Believe you can and you're halfway there.",
+author:"Theodore Roosevelt",
+category:"Motivation"
+},
+{
+text:"Happiness depends upon ourselves.",
+author:"Aristotle",
+category:"Happiness"
+},
+{
+text:"Knowing yourself is the beginning of all wisdom.",
+author:"Aristotle",
+category:"Wisdom"
+},
+{
+text:"The journey of a thousand miles begins with one step.",
+author:"Lao Tzu",
+category:"Wisdom"
+},
+{
+text:"A person who never made a mistake never tried anything new.",
+author:"Albert Einstein",
+category:"Courage"
+},
+{
+text:"Life is like riding a bicycle. To keep your balance, you must keep moving.",
+author:"Albert Einstein",
+category:"Life"
+},
+{
+text:"In the middle of difficulty lies opportunity.",
+author:"Albert Einstein",
+category:"Wisdom"
+},
+{
+text:"You miss 100% of the shots you don't take.",
+author:"Wayne Gretzky",
+category:"Courage"
+},
+{
+text:"Act as if what you do makes a difference. It does.",
+author:"William James",
+category:"Motivation"
+},
+{
+text:"The best way out is always through.",
+author:"Robert Frost",
+category:"Courage"
+},
+{
+text:"Nothing great was ever achieved without enthusiasm.",
+author:"Ralph Waldo Emerson",
+category:"Success"
+},
+{
+text:"What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+author:"Ralph Waldo Emerson",
+category:"Wisdom"
+},
+{
+text:"Life isn't about finding yourself. Life is about creating yourself.",
+author:"George Bernard Shaw",
+category:"Life"
+},
+{
+text:"The secret of getting ahead is getting started.",
+author:"Mark Twain",
+category:"Motivation"
+},
+{
+text:"It is never too late to be what you might have been.",
+author:"George Eliot",
+category:"Motivation"
+},
+{
+text:"Everything you can imagine is real.",
+author:"Pablo Picasso",
+category:"Motivation"
+},
+{
+text:"Action is the foundational key to all success.",
+author:"Pablo Picasso",
+category:"Success"
+},
+{
+text:"Learn the rules like a pro, so you can break them like an artist.",
+author:"Pablo Picasso",
+category:"Wisdom"
+},
+{
+text:"An unexamined life is not worth living.",
+author:"Socrates",
+category:"Wisdom"
+},
+{
+text:"He who has a why to live can bear almost any how.",
+author:"Friedrich Nietzsche",
+category:"Motivation"
+},
+{
+text:"That which does not kill us makes us stronger.",
+author:"Friedrich Nietzsche",
+category:"Courage"
+},
+{
+text:"Without music, life would be a mistake.",
+author:"Friedrich Nietzsche",
+category:"Life"
+},
+{
+text:"The man who moves a mountain begins by carrying away small stones.",
+author:"Confucius",
+category:"Motivation"
+},
+{
+text:"Everything has beauty, but not everyone sees it.",
+author:"Confucius",
+category:"Wisdom"
+},
+{
+text:"Our greatest glory is not in never falling, but in rising every time we fall.",
+author:"Confucius",
+category:"Courage"
+},
+{
+text:"Wherever you go, go with all your heart.",
+author:"Confucius",
+category:"Life"
+},
+{
+text:"If you want to lift yourself up, lift up someone else.",
+author:"Booker T. Washington",
+category:"Leadership"
+},
+{
+text:"The purpose of our lives is to be happy.",
+author:"Dalai Lama",
+category:"Happiness"
+},
+{
+text:"Love all, trust a few, do wrong to none.",
+author:"William Shakespeare",
+category:"Love"
+},
+{
+text:"We know what we are, but know not what we may be.",
+author:"William Shakespeare",
+category:"Wisdom"
+},
+{
+text:"There is nothing either good or bad, but thinking makes it so.",
+author:"William Shakespeare",
+category:"Wisdom"
+},
+{
+text:"To be or not to be, that is the question.",
+author:"William Shakespeare",
+category:"Life"
+},
+{
+text:"If music be the food of love, play on.",
+author:"William Shakespeare",
+category:"Love"
+},
+{
+text:"All the world's a stage.",
+author:"William Shakespeare",
+category:"Life"
+},
+{
+text:"Hope is a waking dream.",
+author:"Aristotle",
+category:"Motivation"
+},
+{
+text:"The roots of education are bitter, but the fruit is sweet.",
+author:"Aristotle",
+category:"Wisdom"
+},
+{
+text:"Courage is knowing what not to fear.",
+author:"Plato",
+category:"Courage"
+},
+{
+text:"At the touch of love everyone becomes a poet.",
+author:"Plato",
+category:"Love"
+},
+{
+text:"The mind is everything. What you think you become.",
+author:"Buddha",
+category:"Wisdom"
+},
+{
+text:"Peace comes from within. Do not seek it without.",
+author:"Buddha",
+category:"Happiness"
+},
+{
+text:"Thousands of candles can be lit from a single candle.",
+author:"Buddha",
+category:"Leadership"
+},
+{
+text:"Whether you think you can or you think you can't, you're right.",
+author:"Henry Ford",
+category:"Motivation"
+},
+{
+text:"Coming together is a beginning; keeping together is progress; working together is success.",
+author:"Henry Ford",
+category:"Leadership"
+},
+{
+text:"Failure is simply the opportunity to begin again, this time more intelligently.",
+author:"Henry Ford",
+category:"Success"
+},
+{
+text:"The way to get started is to quit talking and begin doing.",
+author:"Walt Disney",
+category:"Motivation"
+},
+{
+text:"All our dreams can come true, if we have the courage to pursue them.",
+author:"Walt Disney",
+category:"Courage"
+},
+{
+text:"If you can dream it, you can do it.",
+author:"Walt Disney",
+category:"Success"
+},
+{
+text:"Laughter is timeless, imagination has no age, and dreams are forever.",
+author:"Walt Disney",
+category:"Happiness"
+},
+{
+text:"Don't let yesterday take up too much of today.",
+author:"Will Rogers",
+category:"Life"
+},
+{
+text:"Even if you're on the right track, you'll get run over if you just sit there.",
+author:"Will Rogers",
+category:"Motivation"
+},
+{
+text:"I find that the harder I work, the more luck I seem to have.",
+author:"Thomas Jefferson",
+category:"Success"
+},
+{
+text:"Honesty is the first chapter in the book of wisdom.",
+author:"Thomas Jefferson",
+category:"Wisdom"
+},
+{
+text:"The only limit to our realization of tomorrow is our doubts of today.",
+author:"Franklin D. Roosevelt",
+category:"Motivation"
+},
+{
+text:"The only thing we have to fear is fear itself.",
+author:"Franklin D. Roosevelt",
+category:"Courage"
+},
+{
+text:"The future depends on what you do today.",
+author:"Mahatma Gandhi",
+category:"Motivation"
+},
+{
+text:"Be the change that you wish to see in the world.",
+author:"Mahatma Gandhi",
+category:"Leadership"
+},
+{
+text:"Live as if you were to die tomorrow. Learn as if you were to live forever.",
+author:"Mahatma Gandhi",
+category:"Wisdom"
+},
+{
+text:"Where there is love there is life.",
+author:"Mahatma Gandhi",
+category:"Love"
+},
+{
+text:"Strength does not come from physical capacity. It comes from an indomitable will.",
+author:"Mahatma Gandhi",
+category:"Courage"
+},
+{
+text:"Not all those who wander are lost.",
+author:"J. R. R. Tolkien",
+category:"Life"
+},
+{
+text:"Courage is found in unlikely places.",
+author:"J. R. R. Tolkien",
+category:"Courage"
+},
+{
+text:"All we have to decide is what to do with the time that is given us.",
+author:"J. R. R. Tolkien",
+category:"Wisdom"
+},
+{
+text:"It is our choices that show what we truly are, far more than our abilities.",
+author:"J. K. Rowling",
+category:"Life"
+},
+{
+text:"You have power over your mind — not outside events. Realize this, and you will find strength.",
+author:"Marcus Aurelius",
+category:"Wisdom"
+},
+{
+text:"The happiness of your life depends upon the quality of your thoughts.",
+author:"Marcus Aurelius",
+category:"Happiness"
+},
+{
+text:"Waste no more time arguing about what a good man should be. Be one.",
+author:"Marcus Aurelius",
+category:"Leadership"
+},
+{
+text:"Difficulties strengthen the mind, as labor does the body.",
+author:"Seneca",
+category:"Courage"
+},
+{
+text:"Luck is what happens when preparation meets opportunity.",
+author:"Seneca",
+category:"Success"
+},
+{
+text:"We suffer more often in imagination than in reality.",
+author:"Seneca",
+category:"Wisdom"
+},
+{
+text:"You are never too old to set another goal or to dream a new dream.",
+author:"C. S. Lewis",
+category:"Motivation"
+},
+{
+text:"Courage, dear heart.",
+author:"C. S. Lewis",
+category:"Courage"
+},
+{
+text:"Nothing can dim the light that shines from within.",
+author:"Maya Angelou",
+category:"Motivation"
+},
+{
+text:"Try to be a rainbow in someone's cloud.",
+author:"Maya Angelou",
+category:"Love"
+},
+{
+text:"Success is liking yourself, liking what you do, and liking how you do it.",
+author:"Maya Angelou",
+category:"Success"
+},
+{
+text:"The only impossible journey is the one you never begin.",
+author:"Tony Robbins",
+category:"Motivation"
+},
+{
+text:"Setting goals is the first step in turning the invisible into the visible.",
+author:"Tony Robbins",
+category:"Success"
+},
+{
+text:"A goal is a dream with a deadline.",
+author:"Napoleon Hill",
+category:"Success"
+},
+{
+text:"Whatever the mind can conceive and believe, it can achieve.",
+author:"Napoleon Hill",
+category:"Motivation"
+},
+{
+text:"Success is walking from failure to failure with no loss of enthusiasm.",
+author:"Winston Churchill",
+category:"Success"
+},
+{
+text:"If you're going through hell, keep going.",
+author:"Winston Churchill",
+category:"Courage"
+},
+{
+text:"We make a living by what we get, but we make a life by what we give.",
+author:"Winston Churchill",
+category:"Life"
+},
+{
+text:"Don't count the days, make the days count.",
+author:"Muhammad Ali",
+category:"Motivation"
+},
+{
+text:"He who is not courageous enough to take risks will accomplish nothing in life.",
+author:"Muhammad Ali",
+category:"Courage"
+},
+{
+text:"Service to others is the rent you pay for your room here on earth.",
+author:"Muhammad Ali",
+category:"Leadership"
+},
+{
+text:"Fortune favors the bold.",
+author:"Virgil",
+category:"Courage"
+},
+{
+text:"Love conquers all things.",
+author:"Virgil",
+category:"Love"
+},
+{
+text:"No act of kindness, no matter how small, is ever wasted.",
+author:"Aesop",
+category:"Love"
+},
+{
+text:"United we stand, divided we fall.",
+author:"Aesop",
+category:"Leadership"
+},
+{
+text:"Quality is not an act, it is a habit.",
+author:"Aristotle",
+category:"Success"
+},
+{
+text:"The greatest wealth is to live content with little.",
+author:"Plato",
+category:"Happiness"
+},
+{
+text:"Good friends, good books, and a sleepy conscience: this is the ideal life.",
+author:"Mark Twain",
+category:"Happiness"
+},
+{
+text:"If you tell the truth, you don't have to remember anything.",
+author:"Mark Twain",
+category:"Wisdom"
+},
+{
+text:"The best preparation for tomorrow is doing your best today.",
+author:"H. Jackson Brown Jr.",
+category:"Success"
+},
+{
+text:"A winner is a dreamer who never gives up.",
+author:"Nelson Mandela",
+category:"Success"
+},
+{
+text:"Education is the most powerful weapon which you can use to change the world.",
+author:"Nelson Mandela",
+category:"Motivation"
+},
+{
+text:"It is in your hands to create a better world for all who live in it.",
+author:"Nelson Mandela",
+category:"Leadership"
+},
+{
+text:"If you want something you've never had, you must be willing to do something you've never done.",
+author:"Thomas Jefferson",
+category:"Courage"
+},
+{
+text:"Happiness lies in the joy of achievement and the thrill of creative effort.",
+author:"Franklin D. Roosevelt",
+category:"Happiness"
+},
+{
+text:"Begin at once to live, and count each separate day as a separate life.",
+author:"Seneca",
+category:"Life"
+},
+{
+text:"It is not that we have a short time to live, but that we waste a lot of it.",
+author:"Seneca",
+category:"Wisdom"
+}
+
+];
+
+/* =========================
+   VARIABLES
+========================= */
+
+let currentQuote = quotes[0];
+
+let viewed = Number(
+    localStorage.getItem("viewedCount")
+) || 1;
+
+let favorites = JSON.parse(
+    localStorage.getItem("favorites") || "[]"
+);
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const quoteText =
+    document.getElementById("quoteText");
+
+const authorName =
+    document.getElementById("authorName");
+
+const authorCategory =
+    document.getElementById("authorCategory");
+
+const searchInput =
+    document.getElementById("search");
+
+const categorySelect =
+    document.getElementById("category");
+
+/* =========================
+   DISPLAY
+========================= */
+
+function displayQuote(quote) {
+
+    currentQuote = quote;
+
+    quoteText.textContent =
+        `"${quote.text}"`;
+
+    authorName.textContent =
+        `— ${quote.author}`;
+
+    authorCategory.textContent =
+        quote.category;
+}
+
+/* =========================
+   VIEW COUNT
+========================= */
+
+function increaseViewed() {
+
+    viewed++;
+
+    localStorage.setItem(
+        "viewedCount",
+        viewed
+    );
+
+    document.getElementById("shownCount")
+        .textContent = viewed;
+}
+
+/* =========================
+   NEW QUOTE
+========================= */
+
+function newQuote() {
+
+    let randomQuote;
+
+    do {
+
+        randomQuote =
+            quotes[
+                Math.floor(
+                    Math.random() * quotes.length
+                )
+            ];
+
+    } while (
+        quotes.length > 1 &&
+        randomQuote.text === currentQuote.text
+    );
+
+    displayQuote(randomQuote);
+
+    increaseViewed();
+
+    searchInput.value = "";
+    categorySelect.value = "all";
+
+    showToast("✨ New quote generated!");
+}
+
+/* =========================
+   COPY
+========================= */
+
+function copyQuote() {
+
+    const text =
+        `"${currentQuote.text}" — ${currentQuote.author}`;
+
+    if (
+        navigator.clipboard &&
+        window.isSecureContext
+    ) {
+
+        navigator.clipboard
+            .writeText(text)
+            .then(() => {
+                showToast("📋 Quote copied!");
+            })
+            .catch(() => {
+                fallbackCopy(text);
+            });
+
+    } else {
+
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text) {
+
+    const textarea =
+        document.createElement("textarea");
+
+    textarea.value = text;
+
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+
+    document.body.appendChild(textarea);
+
+    textarea.focus();
+    textarea.select();
+
+    try {
+        document.execCommand("copy");
+        showToast("📋 Quote copied!");
+    } catch {
+        showToast("❌ Copy failed");
+    }
+
+    textarea.remove();
+}
+
+/* =========================
+   FAVORITE
+========================= */
+
+function favoriteQuote() {
+
+    const exists =
+        favorites.some(
+            q => q.text === currentQuote.text
+        );
+
+    if (exists) {
+
+        showToast("❤️ Already in favorites!");
+        return;
+    }
+
+    favorites.push(currentQuote);
+
+    localStorage.setItem(
+        "favorites",
+        JSON.stringify(favorites)
+    );
+
+    renderFavorites();
+
+    showToast("❤️ Added to favorites!");
+}
+
+/* =========================
+   REMOVE FAVORITE
+========================= */
+
+function removeFavorite(index) {
+
+    favorites.splice(index,1);
+
+    localStorage.setItem(
+        "favorites",
+        JSON.stringify(favorites)
+    );
+
+    renderFavorites();
+
+    showToast("🗑️ Removed from favorites");
+}
+
+/* =========================
+   FAVORITES DISPLAY
+========================= */
+
+function renderFavorites() {
+
+    const container =
+        document.getElementById("favorites");
+
+    document.getElementById("favoriteCount")
+        .textContent = favorites.length;
+
+    if (favorites.length === 0) {
+
+        container.innerHTML = `
+            <div class="favorite-card">
+                <p>Your favorite quotes will appear here.</p>
+                <small>
+                    Tap ❤️ Favorite to save one.
+                </small>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+        favorites.map((q,index) => {
+
+            return `
+                <div class="favorite-card">
+
+                    <p>"${escapeHTML(q.text)}"</p>
+
+                    <small>
+                        — ${escapeHTML(q.author)}
+                        · ${escapeHTML(q.category)}
+                    </small>
+
+                    <button
+                        class="btn"
+                        style="margin-top:12px"
+                        onclick="removeFavorite(${index})">
+
+                        🗑️ Remove
+
+                    </button>
+
+                </div>
+            `;
+
+        }).join("");
+}
+
+/* =========================
+   HTML SAFETY
+========================= */
+
+function escapeHTML(text) {
+
+    return String(text)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+/* =========================
+   SHARE
+========================= */
+
+async function shareQuote() {
+
+    const text =
+        `"${currentQuote.text}" — ${currentQuote.author}`;
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+                title: "QuoteSphere",
+                text: text
+            });
+
+            showToast("📤 Quote shared!");
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+                showToast("Share cancelled");
+            }
+        }
+
+    } else {
+
+        fallbackCopy(text);
+
+        showToast(
+            "📤 Quote copied! Paste it anywhere to share."
+        );
+    }
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+function searchQuotes() {
+
+    const query =
+        searchInput.value
+            .toLowerCase()
+            .trim();
+
+    if (!query) {
+
+        displayQuote(currentQuote);
+
+        showToast("🔎 Type something to search");
+
+        return;
+    }
+
+    const results =
+        quotes.filter(q =>
+
+            q.text
+                .toLowerCase()
+                .includes(query) ||
+
+            q.author
+                .toLowerCase()
+                .includes(query) ||
+
+            q.category
+                .toLowerCase()
+                .includes(query)
+
+        );
+
+    if (results.length > 0) {
+
+        displayQuote(results[0]);
+
+        increaseViewed();
+
+        showToast(
+            `🔎 ${results.length} result${
+                results.length > 1 ? "s" : ""
+            } found`
+        );
+
+    } else {
+
+        quoteText.textContent =
+            "No matching quote found.";
+
+        authorName.textContent =
+            "Try another search";
+
+        authorCategory.textContent =
+            "";
+
+        showToast("❌ No matching quotes found");
+    }
+}
+
+/* =========================
+   ENTER KEY SEARCH
+========================= */
+
+searchInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            searchQuotes();
+        }
+    }
+);
+
+/* =========================
+   CATEGORY
+========================= */
+
+function filterCategory() {
+
+    const category =
+        categorySelect.value;
+
+    if (category === "all") {
+
+        newQuote();
+
+        return;
+    }
+
+    const results =
+        quotes.filter(
+            q => q.category === category
+        );
+
+    if (results.length === 0) {
+
+        showToast("No quotes in this category");
+
+        return;
+    }
+
+    const random =
+        results[
+            Math.floor(
+                Math.random() * results.length
+            )
+        ];
+
+    displayQuote(random);
+
+    increaseViewed();
+
+    searchInput.value = "";
+
+    showToast(
+        `🏷️ ${category} quote selected`
+    );
+}
+
+/* =========================
+   LIVE SEARCH
+========================= */
+
+searchInput.addEventListener(
+    "input",
+    function() {
+
+        if (this.value.trim() === "") {
+            return;
+        }
+
+        searchQuotes();
+    }
+);
+
+/* =========================
+   DARK MODE
+========================= */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const dark =
+        document.body.classList.contains("dark");
+
+    document.getElementById("themeBtn")
+        .textContent =
+            dark ? "☀️" : "🌙";
+
+    localStorage.setItem(
+        "darkMode",
+        dark
+    );
+}
+
+/* =========================
+   TOAST
+========================= */
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        },1800);
+}
+
+/* =========================
+   BUTTON EVENTS
+========================= */
+
+document.getElementById("newQuoteBtn")
+    .addEventListener(
+        "click",
+        newQuote
+    );
+
+document.getElementById("copyBtn")
+    .addEventListener(
+        "click",
+        copyQuote
+    );
+
+document.getElementById("favoriteBtn")
+    .addEventListener(
+        "click",
+        favoriteQuote
+    );
+
+document.getElementById("shareBtn")
+    .addEventListener(
+        "click",
+        shareQuote
+    );
+
+categorySelect.addEventListener(
+    "change",
+    filterCategory
+);
+
+/* =========================
+   RESTORE DARK MODE
+========================= */
+
+if (
+    localStorage.getItem("darkMode")
+    === "true"
+) {
+
+    document.body.classList.add("dark");
+
+    document.getElementById("themeBtn")
+        .textContent = "☀️";
+}
+
+/* =========================
+   INITIAL LOAD
+========================= */
+
+document.getElementById("totalQuotes")
+    .textContent = quotes.length;
+
+document.getElementById("shownCount")
+    .textContent = viewed;
+
+document.getElementById("favoriteCount")
+    .textContent = favorites.length;
+
+renderFavorites();
+
+displayQuote(quotes[0]);
+
+</script>
+
+</body>
+</html>
